@@ -281,10 +281,14 @@ section{
 }
 
 .project-card img{
-    width:100%;
-    height:230px;
-    object-fit:cover;
+    width: 100%;
+    height: 250px;
+
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
 }
+
 
 .project-content{
     padding:28px;
@@ -658,4 +662,236 @@ body.light-theme .cert-card { background: white; }
     body.light-theme nav ul { background: rgba(255,255,255,0.97); }
     nav { flex-direction: row; position: relative; }
     .certificates-container { grid-template-columns: 1fr; }
+}
+/* =========================================
+   MOBILE + IPHONE OPTIMIZATION
+========================================= */
+
+@media screen and (max-width: 768px){
+
+    html{
+        overflow-x:hidden;
+    }
+
+    body{
+        overflow-x:hidden;
+    }
+
+    nav{
+        padding:12px 5%;
+    }
+
+    .logo{
+        font-size:22px;
+    }
+
+    #home{
+        flex-direction:column;
+        padding:110px 5% 50px;
+        gap:25px;
+    }
+
+    .home-content{
+        order:1;
+        width:100%;
+        text-align:center;
+    }
+
+    .home-image{
+        order:2;
+        width:100%;
+        display:flex;
+        justify-content:center;
+    }
+
+    .home-image img{
+        width:min(70vw,280px);
+        max-width:280px;
+        height:auto;
+        object-fit:contain;
+    }
+
+    .home-content h1{
+        font-size:clamp(28px,7vw,40px);
+        line-height:1.25;
+    }
+
+    .home-content h3{
+        font-size:clamp(18px,5vw,24px);
+    }
+
+    .home-content p{
+        font-size:15px;
+        line-height:1.7;
+        max-width:100%;
+    }
+
+    .hero-buttons{
+        flex-direction:column;
+        align-items:center;
+        gap:12px;
+    }
+
+    .hero-buttons button{
+        width:240px;
+        max-width:90%;
+    }
+
+    .social-icons{
+        justify-content:center;
+        flex-wrap:wrap;
+    }
+
+    .social-icons a{
+        width:48px;
+        height:48px;
+        font-size:22px;
+    }
+
+    section{
+        padding:70px 5%;
+    }
+
+    .section-title h2{
+        font-size:30px;
+    }
+
+    .skills-container{
+        grid-template-columns:repeat(2,1fr);
+        gap:15px;
+    }
+
+    .skill-card{
+        padding:20px;
+    }
+
+    .skill-card i{
+        font-size:36px;
+    }
+
+    .skill-card h3{
+        font-size:15px;
+    }
+
+    .projects-container{
+        grid-template-columns:1fr;
+    }
+
+    .project-card img{
+        height:180px;
+        object-fit:cover;
+    }
+
+    .project-content{
+        padding:20px;
+    }
+
+    .project-content h3{
+        font-size:20px;
+    }
+
+    .project-buttons{
+        flex-direction:column;
+    }
+
+    form input,
+    form textarea{
+        font-size:15px;
+        padding:14px;
+    }
+
+    footer h3{
+        font-size:22px;
+    }
+}
+
+/* =========================================
+   IPHONE SE / SMALL DEVICES
+========================================= */
+
+@media screen and (max-width: 430px){
+
+    .home-image img{
+        width:220px;
+    }
+
+    .home-content h1{
+        font-size:26px;
+    }
+
+    .home-content h3{
+        font-size:18px;
+    }
+
+    .home-content p{
+        font-size:14px;
+    }
+
+    .skills-container{
+        grid-template-columns:1fr;
+    }
+
+    .hero-buttons button{
+        width:100%;
+    }
+}
+
+/* =========================================
+   IPHONE SAFE AREA SUPPORT
+========================================= */
+
+@supports (padding:max(0px)) {
+
+    body{
+        padding-left:max(0px, env(safe-area-inset-left));
+        padding-right:max(0px, env(safe-area-inset-right));
+    }
+
+}/* ================= GO TO TOP BUTTON ================= */
+
+#topBtn{
+    position:fixed;
+    bottom:30px;
+    right:30px;
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    border:1px solid #0ef;
+    background:rgba(17,17,17,0.9);
+    color:#0ef;
+    font-size:28px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(20px);
+    transition:all 0.3s ease;
+    z-index:999;
+    box-shadow:0 0 15px rgba(0,238,255,0.3);
+}
+
+#topBtn.show{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+}
+
+#topBtn:hover{
+    background:#0ef;
+    color:#000;
+    transform:translateY(-5px);
+    box-shadow:0 0 25px rgba(0,238,255,0.6);
+}
+
+/* Mobile */
+@media(max-width:768px){
+    #topBtn{
+        width:50px;
+        height:50px;
+        font-size:24px;
+        bottom:20px;
+        right:20px;
+    }
 }

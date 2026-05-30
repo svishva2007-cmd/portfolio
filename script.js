@@ -67,4 +67,7 @@ AOS.init({ duration: 1000, once: true });
                     submitBtn.style.background = "";
                 }, 3000);
             });
+            
+            
         });
+        
